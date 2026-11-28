@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>المنظمة المغربية للإغاثة والإنقاذ | جهة الدار البيضاء سطات</title>
+    <!-- خطوط جوجل: تجوال للعربية و Cairo للعناوين -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -46,20 +48,34 @@
             border-bottom: 3px solid var(--primary-red);
         }
 
+        .top-bar-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            text-align: center;
+        }
+
         .trilingual-title {
             display: flex;
             flex-wrap: wrap;
             gap: 15px;
             align-items: center;
             justify-content: center;
-            max-width: 1250px;
-            margin: 0 auto;
+            width: 100%;
             font-weight: 700;
-            text-align: center;
         }
 
         .trilingual-title span.divider {
             color: var(--accent-gold);
+        }
+
+        .tifinagh {
+            font-family: sans-serif;
+            letter-spacing: 0.5px;
         }
 
         .french-title {
@@ -67,7 +83,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        /* الهيدر */
+        /* الهيدر والقائمة */
         header {
             background-color: var(--white);
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -82,8 +98,7 @@
             align-items: center;
             max-width: 1250px;
             margin: 0 auto;
-            padding: 12px 20px;
-            gap: 15px;
+            padding: 15px 20px;
         }
 
         .logo {
@@ -92,24 +107,25 @@
             gap: 12px;
             color: var(--primary-red);
             font-weight: 800;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             text-decoration: none;
         }
 
-        .logo-img {
-            width: 58px;
-            height: 58px;
-            object-fit: contain;
-            border-radius: 50%;
-            background: #fff;
-            border: 2px solid var(--primary-red);
-            padding: 2px;
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
         }
 
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 12px;
+            gap: 18px;
             flex-wrap: wrap;
         }
 
@@ -117,7 +133,7 @@
             text-decoration: none;
             color: var(--secondary-blue);
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             padding: 6px 10px;
             border-radius: 5px;
             transition: all 0.3s ease;
@@ -138,32 +154,12 @@
             color: var(--white);
         }
 
-        /* الواجهة الرئيسية */
+        /* الواجهة الرئيسية Hero */
         .hero {
             background: linear-gradient(135deg, rgba(30, 39, 46, 0.92), rgba(192, 57, 43, 0.85)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
             color: var(--white);
             text-align: center;
-            padding: 80px 20px;
-        }
-
-        .hero-logo-box {
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 18px;
-            background: var(--white);
-            border-radius: 50%;
-            padding: 6px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-logo-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 50%;
+            padding: 90px 20px;
         }
 
         .hero-badge {
@@ -173,26 +169,26 @@
             padding: 6px 18px;
             border-radius: 50px;
             font-size: 0.95rem;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-size: 2.6rem;
             margin-bottom: 10px;
             line-height: 1.3;
         }
 
         .hero h2.sub-langs {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 500;
             color: #f1c40f;
             margin-bottom: 20px;
         }
 
         .hero p {
-            font-size: 1.1rem;
-            max-width: 760px;
-            margin: 0 auto 28px;
+            font-size: 1.15rem;
+            max-width: 750px;
+            margin: 0 auto 30px;
             color: #ecf0f1;
         }
 
@@ -207,7 +203,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 26px;
+            padding: 12px 28px;
             border-radius: 6px;
             text-decoration: none;
             font-weight: 700;
@@ -238,9 +234,9 @@
             color: var(--navy-blue);
         }
 
-        /* الأقسام العامة */
+        /* تنسيق الأقسام */
         section {
-            padding: 65px 20px;
+            padding: 70px 20px;
         }
 
         .container {
@@ -254,11 +250,11 @@
 
         .section-header {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
 
         .section-header h2 {
-            font-size: 2.05rem;
+            font-size: 2.1rem;
             color: var(--secondary-blue);
             margin-bottom: 10px;
             position: relative;
@@ -277,81 +273,33 @@
 
         .section-header p {
             color: var(--text-muted);
-            max-width: 720px;
+            max-width: 700px;
             margin: 10px auto 0;
             font-size: 1.05rem;
         }
 
-        /* الفروع والمراكز */
-        .locations-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 22px;
-        }
-
-        .location-card {
-            background: var(--white);
-            border-radius: 10px;
-            padding: 22px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-            border-top: 4px solid var(--primary-red);
-            transition: transform 0.3s ease;
-        }
-
-        .location-card.center-card {
-            border-top-color: var(--secondary-blue);
-            background: linear-gradient(to bottom, #ffffff, #f8fafc);
-        }
-
-        .location-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .location-badge {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-            background: #fdecea;
-            color: var(--primary-red);
-        }
-
-        .location-card.center-card .location-badge {
-            background: #ebf2f7;
-            color: var(--secondary-blue);
-        }
-
-        .location-card h3 {
-            font-size: 1.15rem;
-            color: var(--navy-blue);
-            margin-bottom: 8px;
-        }
-
-        .location-card p {
-            font-size: 0.93rem;
-            color: var(--text-muted);
-        }
-
-        /* التدريبات */
+        /* بطاقات الدورات التدريبية */
         .trainings-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
         }
 
         .training-card {
             background: var(--white);
             border-radius: 10px;
-            padding: 24px;
+            padding: 25px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.06);
             border-right: 5px solid var(--primary-red);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .training-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         }
 
         .training-card.fire { border-right-color: #e67e22; }
@@ -366,7 +314,7 @@
             font-size: 0.85rem;
             padding: 4px 12px;
             border-radius: 4px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             direction: ltr;
         }
 
@@ -375,13 +323,14 @@
         .training-card.mindset .card-badge { background-color: #fef9e7; color: #b7950b; }
 
         .training-card h3 {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             color: var(--secondary-blue);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .training-card ul {
             list-style: none;
+            margin-bottom: 20px;
         }
 
         .training-card ul li {
@@ -400,10 +349,10 @@
             font-weight: bold;
         }
 
-        /* دليل الإسعافات الأولية */
+        /* قسم أساسيات الإسعافات الأولية (أكوردين تفاعلي) */
         .first-aid-guide {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
@@ -411,25 +360,25 @@
             background: var(--white);
             border: 1px solid #e1e8ed;
             border-radius: 8px;
-            padding: 22px;
+            padding: 20px;
             text-align: center;
         }
 
         .guide-box i {
-            font-size: 2.3rem;
+            font-size: 2.5rem;
             color: var(--primary-red);
-            margin-bottom: 12px;
+            margin-bottom: 15px;
         }
 
         .guide-box h4 {
-            margin-bottom: 8px;
+            margin-bottom: 10px;
             color: var(--secondary-blue);
         }
 
         /* بوابة الامتحانات */
         .exams-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 20px;
         }
 
@@ -437,9 +386,10 @@
             background: var(--white);
             border: 1px solid #dfe6e9;
             border-radius: 10px;
-            padding: 24px;
+            padding: 25px;
             text-align: center;
             box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            transition: 0.3s;
         }
 
         .exam-card.featured-exam {
@@ -462,7 +412,7 @@
         }
 
         .exam-card h4 {
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             margin-bottom: 10px;
             color: var(--secondary-blue);
         }
@@ -470,7 +420,7 @@
         .exam-card p {
             font-size: 0.9rem;
             color: var(--text-muted);
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .btn-exam {
@@ -497,108 +447,81 @@
             background-color: var(--dark-red);
         }
 
-        /* الشراكات والجمعيات بالشعارات */
+        /* الشراكات والجمعيات */
         .partners-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
 
-        .partner-card {
+        .partner-item {
             background: var(--white);
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
-            gap: 16px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            gap: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
             border-bottom: 3px solid var(--secondary-blue);
-            transition: transform 0.3s ease;
         }
 
-        .partner-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .partner-logo-wrap {
-            width: 74px;
-            height: 74px;
-            border-radius: 10px;
-            border: 1px solid #e6ecf0;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-            flex-shrink: 0;
-            overflow: hidden;
-        }
-
-        .partner-logo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .partner-icon-fallback {
-            width: 74px;
-            height: 74px;
-            border-radius: 10px;
-            background: #fdecea;
+        .partner-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #fdecea;
             color: var(--primary-red);
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.7rem;
+            font-size: 1.4rem;
             flex-shrink: 0;
         }
 
         .partner-info h4 {
             font-size: 1.05rem;
             color: var(--secondary-blue);
-            margin-bottom: 4px;
         }
 
         .partner-info span {
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
-            display: block;
         }
 
         /* الانخراط والتواصل */
         .contact-wrapper {
             display: grid;
             grid-template-columns: 1fr 1.2fr;
-            gap: 35px;
+            gap: 40px;
             align-items: start;
         }
 
         .contact-info-box {
             background: var(--navy-blue);
             color: var(--white);
-            padding: 32px;
+            padding: 35px;
             border-radius: 12px;
         }
 
         .contact-info-box h3 {
             color: var(--accent-gold);
-            margin-bottom: 14px;
-            font-size: 1.45rem;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
         }
 
         .phone-list {
             list-style: none;
-            margin: 22px 0;
+            margin: 25px 0;
         }
 
         .phone-list li {
-            margin-bottom: 12px;
-            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-size: 1.15rem;
             display: flex;
             align-items: center;
             gap: 12px;
             background: rgba(255,255,255,0.07);
-            padding: 10px 14px;
+            padding: 10px 15px;
             border-radius: 8px;
         }
 
@@ -611,17 +534,22 @@
             text-decoration: none;
             direction: ltr;
             font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .phone-list li a:hover {
+            color: var(--accent-gold);
         }
 
         .join-form {
             background: var(--white);
-            padding: 32px;
+            padding: 35px;
             border-radius: 12px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         .form-group label {
@@ -633,11 +561,16 @@
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 11px;
+            padding: 12px;
             border: 1px solid #ced6e0;
             border-radius: 6px;
             font-family: 'Tajawal', sans-serif;
             font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
         }
 
         /* الفوتر */
@@ -645,44 +578,33 @@
             background-color: var(--navy-blue);
             color: #dfe6e9;
             text-align: center;
-            padding: 40px 20px 24px;
+            padding: 40px 20px 20px;
             border-top: 4px solid var(--primary-red);
         }
 
-        .footer-logo {
-            width: 72px;
-            height: 72px;
-            object-fit: contain;
-            background: #fff;
-            border-radius: 50%;
-            padding: 4px;
-            margin: 0 auto 14px;
-            display: block;
-        }
-
         .footer-langs {
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.05rem;
             color: var(--white);
         }
 
         .emergency-numbers {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 20px;
             flex-wrap: wrap;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
         }
 
         .emergency-badge {
             background: rgba(192, 57, 43, 0.25);
             border: 1px solid var(--primary-red);
-            padding: 6px 14px;
+            padding: 6px 15px;
             border-radius: 20px;
             color: #ff7675;
             font-weight: bold;
-            font-size: 0.92rem;
         }
 
         @media (max-width: 900px) {
@@ -691,6 +613,7 @@
             }
             .navbar {
                 flex-direction: column;
+                gap: 15px;
             }
             .hero h1 {
                 font-size: 2rem;
@@ -702,12 +625,14 @@
 
     <!-- الشريط العلوي باللغات الثلاث -->
     <div class="top-bar">
-        <div class="trilingual-title">
-            <span>المنظمة المغربية للإغاثة والإنقاد</span>
-            <span class="divider">|</span>
-            <span>ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ</span>
-            <span class="divider">|</span>
-            <span class="french-title">Organisation Marocaine de Secours & l'aide</span>
+        <div class="top-bar-container">
+            <div class="trilingual-title">
+                <span>المنظمة المغربية للإغاثة والإنقاد</span>
+                <span class="divider">|</span>
+                <span class="tifinagh">ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ</span>
+                <span class="divider">|</span>
+                <span class="french-title">Organisation Marocaine de Secours & l'aide</span>
+            </div>
         </div>
     </div>
 
@@ -715,4 +640,465 @@
     <header>
         <nav class="navbar">
             <a href="#" class="logo">
-                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAQAAwADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig
+                <i class="fa-solid fa-kit-medical"></i>
+                <div>
+                    <div>المنظمة المغربية للإغاثة والإنقاد</div>
+                    <small style="font-size: 0.8rem; color: var(--secondary-blue); display: block;">المكتب الجهوي: جهة الدار البيضاء - سطات</small>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#trainings">التكوينات والتدريب</a></li>
+                <li><a href="#first-aid">دليل الإسعاف</a></li>
+                <li><a href="#partners">الشراكات</a></li>
+                <li><a href="#exams" class="exam-highlight"><i class="fa-solid fa-file-signature"></i> بوابة الامتحانات</a></li>
+                <li><a href="#join">الانخراط والتواصل</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge"><i class="fa-solid fa-shield-heart"></i> المكتب الجهوي لجهة الدار البيضاء - سطات</div>
+            <h1>المنظمة المغربية للإغاثة والإنقاد</h1>
+            <h2 class="sub-langs">ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ • Organisation Marocaine de Secours & l'aide</h2>
+            <p>نعمل بروح التطوع والمسؤولية الإنسانية لتكوين المسعفين، إنقاذ الأرواح، التدخل في الطوارئ والأزمات، وتعزيز ثقافة السلامة والوقاية بجميع أقاليم وعمالات جهة الدار البيضاء - سطات.</p>
+            <div class="hero-buttons">
+                <a href="#join" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> انخرط كمتطوع الآن</a>
+                <a href="#exams" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> اجتياز الامتحانات</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- من نحن -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>من نحن ورسالتنا الإنسانية</h2>
+                <p>هيئة مدنية تطوعية متخصصة في الإسعافات الأولية، الإغاثة، التدخل السريع، والعمل الاجتماعي والتضامني.</p>
+            </div>
+            <div class="first-aid-guide">
+                <div class="guide-box">
+                    <i class="fa-solid fa-truck-medical"></i>
+                    <h4>التدخل والإغاثة</h4>
+                    <p>التعبئة الميدانية السريعة لمساعدة المواطنين والسلطات خلال الكوارث الطبيعية، الفيضانات، الحرائق، والتظاهرات الكبرى.</p>
+                </div>
+                <div class="guide-box">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <h4>التكوين والتأهيل</h4>
+                    <p>تأطير دورات تدريبية معتمدة في مختلف مستويات الإسعافات الأولية، السلامة المهنية، ومكافحة الحرائق.</p>
+                </div>
+                <div class="guide-box">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                    <h4>العمل الاجتماعي والشراكة</h4>
+                    <p>مواكبة الفئات الهشة، المسنين، الأطفال في وضعية صعبة، والأشخاص في وضعية إعاقة بشراكة مع النسيج الجمعوي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التكوينات وأنواع التدريب -->
+    <section id="trainings" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>برامج التكوين وأنواع التدريب</h2>
+                <p>نقدم مسارات تدريبية متدرجة وشاملة تؤهلك للتدخل الآمن والفعال في مختلف الحالات الطارئة</p>
+            </div>
+
+            <div class="trainings-grid">
+                <!-- 1. PSC1 -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">PSC1 - Niveau 1</span>
+                        <h3>1. الوقاية والإسعافات المدنية (PSC1)</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Prévention et Secours Civiques de niveau 1</p>
+                        <ul>
+                            <li>مستوى أساسي يركز على تقنيات الإسعافات الأولية الأساسية والممارسات الوقائية.</li>
+                            <li>مناسب للمبتدئين والمهتمين بتعلم المهارات الأساسية لإنقاذ الحياة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 2. PSE1 -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">PSE1 - Équipe Niveau 1</span>
+                        <h3>2. الإسعافات الأولية الجماعية (PSE1)</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Premiers Secours en Équipe de niveau 1</p>
+                        <ul>
+                            <li>مستوى أكثر تقدمًا، يستهدف المتطوعين أو المحترفين الذين يعملون في فرق التدخل.</li>
+                            <li>يركز على الإسعافات الأولية الجماعية، بما في ذلك استخدام المعدات مثل الأوكسجين وأجهزة التنفس.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3. PSE2 -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">PSE2 - Équipe Niveau 2</span>
+                        <h3>3. الإسعافات الجماعية المتقدمة (PSE2)</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Premiers Secours en Équipe de niveau 2</p>
+                        <ul>
+                            <li>يتطلب الحصول على شهادة <strong>PSE1</strong> مسبقًا.</li>
+                            <li>يغطي تقنيات أكثر تخصصًا ومعمقة للإسعاف الجماعي، مثل التعامل مع الحالات الخطيرة والنقل الطبي.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. SST -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">SST - Santé & Sécurité</span>
+                        <h3>4. مسعف منقذ في مكان العمل (SST)</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Sauveteur Secouriste du Travail</p>
+                        <ul>
+                            <li>مخصص للعاملين والموظفين في مختلف بيئات العمل والمقاولات.</li>
+                            <li>يركز على الوقاية من الحوادث المهنية والتدخل الفوري للإسعاف في مكان العمل.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 5. CFAPSE -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">CFAPSE - Certificat Pro</span>
+                        <h3>5. شهادة التكوين في أنشطة الإسعاف الجماعي</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Certificat de Formation aux Activités des Premiers Secours en Équipe</p>
+                        <ul>
+                            <li>درجة متقدمة تتيح لحاملها التدخل بشكل احترافي ومنظم.</li>
+                            <li>متطلب أساسي للعديد من المناصب والمهام في خدمات الطوارئ والإنقاذ.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 6. Formateur -->
+                <div class="training-card">
+                    <div>
+                        <span class="card-badge">Formateur en Secourisme</span>
+                        <h3>6. مكون في الإسعافات الأولية</h3>
+                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Formateur en Secourisme</p>
+                        <ul>
+                            <li>مخصص لأولئك الذين يرغبون في تعليم وتأطير دورات الإسعافات الأولية.</li>
+                            <li>يتطلب مستويات متقدمة وشهادات تدريبية وبيداغوجية إضافية.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 7. FFC -->
+                <div class="training-card fire">
+                    <div>
+                        <span class="card-badge">FFC - Fire Fighting & Control 🔥</span>
+                        <h3>🧯 مكافحة الحرائق والسيطرة عليها</h3>
+                        <ul>
+                            <li>تدريب أساسي على مكافحة الحرائق وطرق السيطرة عليها بأمان.</li>
+                            <li>يشمل التعرف على أنواع الحرائق، استخدام طفايات الحريق، وتقنيات الإخلاء.</li>
+                            <li>موجه للأفراد العاديين، فرق الطوارئ، وعمال السلامة المهنية.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 8. PFA -->
+                <div class="training-card psych">
+                    <div>
+                        <span class="card-badge">PFA - Psychological First Aid 💙</span>
+                        <h3>🧠 الدعم النفسي والإسعاف النفسي الأولي</h3>
+                        <ul>
+                            <li>مستوى أساسي في تقديم الإسعافات الأولية النفسية للمصابين بالأزمات والصدمات.</li>
+                            <li>يركز على الاستماع الفعال، التهدئة، وتوفير بيئة آمنة للدعم النفسي.</li>
+                            <li>مناسب للمسعفين، المتطوعين، والعاملين في الميدان الإنساني.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 9. PDM -->
+                <div class="training-card mindset">
+                    <div>
+                        <span class="card-badge">PDM - Positive Development Mindset ☀️</span>
+                        <h3>💡 التفكير الإيجابي وإدارة الضغوط</h3>
+                        <ul>
+                            <li>تدريب على تطوير التفكير الإيجابي في مواجهة التحديات والأزمات.</li>
+                            <li>يشمل إعادة تأطير الأفكار، التحفيز الذاتي، وإدارة التوتر بفعالية.</li>
+                            <li>موجه للأفراد في بيئات العمل، التعليم، والتطوع.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معلومات ومبادئ هامة في الإسعافات الأولية -->
+    <section id="first-aid">
+        <div class="container">
+            <div class="section-header">
+                <h2>مبادئ أساسية تهمك في الإسعافات الأولية</h2>
+                <p>القاعدة الذهبية للمسعف: <strong>احمِ - أبلغ - أسعف (Protéger - Alerter - Secourir)</strong></p>
+            </div>
+            <div class="first-aid-guide">
+                <div class="guide-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>1. الحماية (Protéger)</h4>
+                    <p>تأمين مكان الحادث لحماية نفسك أولاً، ثم المصاب، ثم المارة من أي خطر إضافي (حركة السير، كهرباء، حريق) قبل الاقتراب.</p>
+                </div>
+                <div class="guide-box">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <h4>2. الإبلاغ (Alerter)</h4>
+                    <p>الاتصال السريع بالوقاية المدنية (15) أو الشرطة (19) أو الدرك (177) وتحديد: مكان الحادث بدقة، نوع الحادث، وعدد وحالة المصابين.</p>
+                </div>
+                <div class="guide-box">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h4>3. الإسعاف (Secourir)</h4>
+                    <p>فحص وعي وتنفس المصاب، وضعه في وضعية الإفاقة الجانبية (PLS) إذا كان يتنفس، أو البدء بالإنعاش القلبي الرئوي (RCP) عند توقف التنفس.</p>
+                </div>
+                <div class="guide-box">
+                    <i class="fa-solid fa-kit-medical"></i>
+                    <h4>حقيبة الإسعافات الأولية</h4>
+                    <p>احرص دائماً على توفر: قفازات طبية، معقم، ضمادات معقمة، شريط لاصق، مقص طبي، كمامة إنعاش، وبطانية حرارية في منزلك وسيارتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم بوابة الامتحانات لكل نوع تدريب -->
+    <section id="exams" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-file-pen" style="color: var(--primary-red);"></i> بوابة الامتحانات والتقييم</h2>
+                <p>اختر التخصص أو الدورة التدريبية لاجتياز الاختبار الإلكتروني الخاص بها</p>
+            </div>
+
+            <div class="exams-grid">
+                <!-- امتحان رعاية المسنين (الرابط المطلوب) -->
+                <div class="exam-card featured-exam">
+                    <span class="exam-tag">متاح الآن</span>
+                    <i class="fa-solid fa-person-cane" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 12px;"></i>
+                    <h4>امتحان رعاية المسنين</h4>
+                    <p>الاختبار التقييمي الخاص بتقنيات مواكبة، إسعاف، ورعاية الأشخاص المسنين.</p>
+                    <a href="https://forms.gle/aRJYrRS18nGBLNb9A" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> الدخول إلى الامتحان
+                    </a>
+                </div>
+
+                <!-- امتحان PSC1 -->
+                <div class="exam-card">
+                    <i class="fa-solid fa-bandage" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
+                    <h4>امتحان مستوى PSC1</h4>
+                    <p>اختبار الوقاية والإسعافات الأولية المدنية - المستوى الأول للمبتدئين.</p>
+                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
+                    </a>
+                </div>
+
+                <!-- امتحان PSE1 & PSE2 -->
+                <div class="exam-card">
+                    <i class="fa-solid fa-user-doctor" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
+                    <h4>امتحان PSE1 & PSE2</h4>
+                    <p>الاختبار النظري والتطبيقي لفرق التدخل والإسعافات الجماعية المتقدمة.</p>
+                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
+                    </a>
+                </div>
+
+                <!-- امتحان SST & CFAPSE -->
+                <div class="exam-card">
+                    <i class="fa-solid fa-helmet-safety" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
+                    <h4>امتحان SST & CFAPSE</h4>
+                    <p>اختبار السلامة المهنية في أماكن العمل وشهادة الإسعاف الجماعي الاحترافي.</p>
+                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
+                    </a>
+                </div>
+
+                <!-- امتحان FFC -->
+                <div class="exam-card">
+                    <i class="fa-solid fa-fire-extinguisher" style="font-size: 2.2rem; color: #e67e22; margin-bottom: 12px;"></i>
+                    <h4>امتحان مكافحة الحرائق (FFC)</h4>
+                    <p>اختبار السيطرة على الحرائق، أنواع الطفايات، وتقنيات الإخلاء الآمن.</p>
+                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
+                    </a>
+                </div>
+
+                <!-- امتحان PFA & PDM -->
+                <div class="exam-card">
+                    <i class="fa-solid fa-brain" style="font-size: 2.2rem; color: #2980b9; margin-bottom: 12px;"></i>
+                    <h4>امتحان الدعم النفسي (PFA & PDM)</h4>
+                    <p>اختبار الإسعاف النفسي الأولي والتفكير الإيجابي في إدارة الأزمات.</p>
+                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
+                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشراكات والجمعيات -->
+    <section id="partners">
+        <div class="container">
+            <div class="section-header">
+                <h2>شركاؤنا في العمل الإنساني والاجتماعي</h2>
+                <p>نعتز بشراكاتنا الميدانية والتضامنية مع مختلف الجمعيات والمؤسسات الاجتماعية بالجهة</p>
+            </div>
+
+            <div class="partners-grid">
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                    <div class="partner-info">
+                        <h4>جمعية البداية</h4>
+                        <span>شريك في العمل الاجتماعي والتأطير</span>
+                    </div>
+                </div>
+
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="partner-info">
+                        <h4>الجمعية المغربية للمصابين بالهيموفيليا</h4>
+                        <span>مواكبة صحية وتوعوية متخصصة</span>
+                    </div>
+                </div>
+
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-wheelchair"></i></div>
+                    <div class="partner-info">
+                        <h4>جمعية الصداقة للمعاقين - فرع مولاي رشيد</h4>
+                        <span>دعم وإدماج الأشخاص في وضعية إعاقة</span>
+                    </div>
+                </div>
+
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <div class="partner-info">
+                        <h4>جمعية الناشئة للتربية والثقافة</h4>
+                        <span>تكوين وتأهيل الشباب والناشئة</span>
+                    </div>
+                </div>
+
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-children"></i></div>
+                    <div class="partner-info">
+                        <h4>مؤسسات رعاية الأطفال (قرية الأطفال المسعفين)</h4>
+                        <span>رعاية الطفولة والتربية على السلامة</span>
+                    </div>
+                </div>
+
+                <div class="partner-item">
+                    <div class="partner-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+                    <div class="partner-info">
+                        <h4>مركز الفرصة الثانية عثمان بن عفان</h4>
+                        <span>للتكفل بالأشخاص بدون مأوى وإعادة الإدماج</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الانخراط والتواصل -->
+    <section id="join" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>الانخراط والتواصل مع المكتب الجهوي</h2>
+                <p>كن جزءاً من فريق المنظمة المغربية للإغاثة والإنقاد بجهة الدار البيضاء - سطات</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- معلومات الاتصال والأرقام -->
+                <div class="contact-info-box">
+                    <h3><i class="fa-solid fa-headset"></i> أرقام التواصل المباشر</h3>
+                    <p>للاستفسار حول مواعيد الدورات التدريبية، طلبات الشراكة، أو الانخراط بالمنظمة، يرجى التواصل معنا عبر الأرقام التالية:</p>
+                    
+                    <ul class="phone-list">
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0609604626">06 09 60 46 26</a></li>
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0617049481">06 17 04 94 81</a></li>
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0600951523">06 00 95 15 23</a></li>
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0705180106">07 05 18 01 06</a></li>
+                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0706117110">07 06 11 71 10</a></li>
+                    </ul>
+
+                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 15px; font-size: 0.95rem;">
+                        <p><i class="fa-solid fa-location-dot" style="color: var(--accent-gold);"></i> <strong>المقر الجهوي:</strong> جهة الدار البيضاء - سطات، المملكة المغربية.</p>
+                    </div>
+                </div>
+
+                <!-- استمارة طلب الانخراط والتكوين -->
+                <form class="join-form" onsubmit="event.preventDefault(); alert('تم استلام طلب انخراطك بنجاح! سيتواصل معك فريق المكتب الجهوي لجهة الدار البيضاء سطات في أقرب وقت.'); this.reset();">
+                    <h3 style="color: var(--secondary-blue); margin-bottom: 20px;"><i class="fa-solid fa-file-signature" style="color: var(--primary-red);"></i> استمارة الانخراط وطلب التكوين</h3>
+                    
+                    <div class="form-group">
+                        <label>الاسم الكامل *</label>
+                        <input type="text" required placeholder="أدخل اسمك الشخصي والعائلي">
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الهاتف (واتساب) *</label>
+                        <input type="tel" required placeholder="مثال: 06XXXXXXXX">
+                    </div>
+
+                    <div class="form-group">
+                        <label>المدينة / الإقليم بجهة الدار البيضاء - سطات *</label>
+                        <select required>
+                            <option value="">-- اختر المدينة أو العمالة --</option>
+                            <option value="casablanca">الدار البيضاء (أنفا، مولاي رشيد، سيدي البرنوصي، عين السبع...)</option>
+                            <option value="mohammedia">المحمدية</option>
+                            <option value="settat">سطات</option>
+                            <option value="eljadida">الجديدة</option>
+                            <option value="berrechid">برشيد</option>
+                            <option value="benslimane">بنسليمان</option>
+                            <option value="nouaceur">النواصر (بوسكورة / دار بوعزة)</option>
+                            <option value="mediouna">مديونة</option>
+                            <option value="sidibennour">سيدي بنور</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوع الطلب / التكوين المطلوب *</label>
+                        <select required>
+                            <option value="">-- اختر نوع الانخراط أو الدورة --</option>
+                            <option value="volunteer">طلب انخراط كمتطوع في المنظمة</option>
+                            <option value="psc1">تكوين PSC1 - الإسعافات الأولية الأساسية</option>
+                            <option value="pse1">تكوين PSE1 - الإسعافات الجماعية مستوى 1</option>
+                            <option value="pse2">تكوين PSE2 - الإسعافات الجماعية مستوى 2</option>
+                            <option value="sst">تكوين SST - مسعف منقذ في مكان العمل</option>
+                            <option value="cfapse">تكوين CFAPSE - شهادة الإسعاف الجماعي</option>
+                            <option value="formateur">تكوين Formateur en Secourisme</option>
+                            <option value="ffc">تكوين FFC - مكافحة الحرائق</option>
+                            <option value="pfa">تكوين PFA - الدعم النفسي الأولي</option>
+                            <option value="pdm">تكوين PDM - التفكير الإيجابي</option>
+                            <option value="elderly">تكوين رعاية المسنين</option>
+                            <option value="partnership">طلب شراكة (جمعية / مؤسسة)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>ملاحظات إضافية (اختياري)</label>
+                        <textarea rows="3" placeholder="اكتب أي تفاصيل إضافية أو استفسار..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem;">
+                        <i class="fa-solid fa-paper-plane"></i> إرسال الطلب الآن
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-langs">
+                المنظمة المغربية للإغاثة والإنقاد | ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ | Organisation Marocaine de Secours & l'aide
+            </div>
+            
+            <div class="emergency-numbers">
+                <span class="emergency-badge"><i class="fa-solid fa-truck-medical"></i> الوقاية المدنية: 15</span>
+                <span class="emergency-badge"><i class="fa-solid fa-shield"></i> الشرطة: 19</span>
+                <span class="emergency-badge"><i class="fa-solid fa-star"></i> الدرك الملكي: 177</span>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #b2bec3;">
+                جميع الحقوق محفوظة &copy; 2026 - المكتب الجهوي لجهة الدار البيضاء سطات - المنظمة المغربية للإغاثة والإنقاد
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
