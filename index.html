@@ -3,35 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المنظمة المغربية للإغاثة والإنقاذ | جهة الدار البيضاء سطات</title>
-    <!-- خطوط جوجل: تجوال للعربية و Cairo للعناوين -->
+    <title>منصة التسيير والتكوين | المنظمة المغربية للإغاثة والإنقاد</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- مكتبة أيقونات FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-red: #c0392b;
-            --dark-red: #96281b;
-            --navy-blue: #1e272e;
-            --secondary-blue: #2c3e50;
-            --accent-gold: #f39c12;
-            --light-bg: #f4f7f6;
+            --red: #c0392b;
+            --red-dark: #922b21;
+            --navy: #1c2833;
+            --slate: #2c3e50;
+            --gold: #f39c12;
+            --bg: #f4f6f9;
             --white: #ffffff;
-            --text-dark: #2d3436;
-            --text-muted: #636e72;
+            --muted: #5d6d7e;
+            --border: #dce3ea;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Tajawal', sans-serif;
-            background-color: var(--white);
-            color: var(--text-dark);
+            background-color: var(--bg);
+            color: var(--navy);
             line-height: 1.7;
         }
 
@@ -39,1066 +35,487 @@
             font-family: 'Cairo', sans-serif;
         }
 
-        /* الشريط العلوي للغات الثلاث */
-        .top-bar {
-            background-color: var(--navy-blue);
+        .topbar {
+            background: var(--navy);
             color: var(--white);
-            padding: 10px 20px;
-            font-size: 0.9rem;
-            border-bottom: 3px solid var(--primary-red);
-        }
-
-        .top-bar-container {
-            max-width: 1250px;
-            margin: 0 auto;
+            padding: 8px 20px;
+            font-size: 0.88rem;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
             gap: 10px;
-            text-align: center;
         }
 
-        .trilingual-title {
+        .trilingual {
             display: flex;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
             align-items: center;
-            justify-content: center;
-            width: 100%;
             font-weight: 700;
         }
 
-        .trilingual-title span.divider {
-            color: var(--accent-gold);
-        }
-
-        .tifinagh {
-            font-family: sans-serif;
-            letter-spacing: 0.5px;
-        }
-
-        .french-title {
-            direction: ltr;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* الهيدر والقائمة */
         header {
-            background-color: var(--white);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 100;
         }
 
-        .navbar {
+        .nav {
+            max-width: 1260px;
+            margin: 0 auto;
+            padding: 14px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            max-width: 1250px;
-            margin: 0 auto;
-            padding: 15px 20px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--primary-red);
-            font-weight: 800;
-            font-size: 1.2rem;
-            text-decoration: none;
-        }
-
-        .logo i {
-            font-size: 2rem;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.1); }
-            100% { transform: scale(1); }
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 18px;
             flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--secondary-blue);
-            font-weight: 700;
-            font-size: 0.95rem;
-            padding: 6px 10px;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            background-color: var(--primary-red);
-            color: var(--white);
-        }
-
-        .nav-links a.exam-highlight {
-            background-color: var(--accent-gold);
-            color: var(--navy-blue);
-        }
-
-        .nav-links a.exam-highlight:hover {
-            background-color: #e67e22;
-            color: var(--white);
-        }
-
-        /* الواجهة الرئيسية Hero */
-        .hero {
-            background: linear-gradient(135deg, rgba(30, 39, 46, 0.92), rgba(192, 57, 43, 0.85)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-            color: var(--white);
-            text-align: center;
-            padding: 90px 20px;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background-color: rgba(255,255,255,0.15);
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: 2.6rem;
-            margin-bottom: 10px;
-            line-height: 1.3;
-        }
-
-        .hero h2.sub-langs {
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: #f1c40f;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            max-width: 750px;
-            margin: 0 auto 30px;
-            color: #ecf0f1;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
             gap: 15px;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--red);
+        }
+
+        .brand small {
+            display: block;
+            color: var(--slate);
+            font-size: 0.8rem;
+        }
+
+        .nav-actions {
+            display: flex;
             flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
+            gap: 10px;
             align-items: center;
-            gap: 8px;
-            padding: 12px 28px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--slate);
+            padding: 8px 14px;
             border-radius: 6px;
-            text-decoration: none;
+            font-family: 'Tajawal', sans-serif;
             font-weight: 700;
-            font-size: 1rem;
-            transition: all 0.3s;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: var(--white);
+        }
+
+        .btn-login {
+            background: var(--navy);
+            color: var(--white);
             border: none;
-        }
-
-        .btn-primary {
-            background-color: var(--primary-red);
-            color: var(--white);
-        }
-
-        .btn-primary:hover {
-            background-color: var(--dark-red);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--white);
-            color: var(--white);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--white);
-            color: var(--navy-blue);
-        }
-
-        /* تنسيق الأقسام */
-        section {
-            padding: 70px 20px;
+            padding: 9px 16px;
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         .container {
-            max-width: 1250px;
-            margin: 0 auto;
+            max-width: 1260px;
+            margin: 28px auto;
+            padding: 0 20px;
         }
 
-        .bg-light {
-            background-color: var(--light-bg);
+        .view {
+            display: none;
         }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-header h2 {
-            font-size: 2.1rem;
-            color: var(--secondary-blue);
-            margin-bottom: 10px;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-header h2::after {
-            content: '';
+        .view.active {
             display: block;
-            width: 70px;
-            height: 4px;
-            background-color: var(--primary-red);
-            margin: 10px auto 0;
-            border-radius: 2px;
         }
 
-        .section-header p {
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 10px auto 0;
-            font-size: 1.05rem;
+        .hero-box {
+            background: linear-gradient(135deg, var(--navy), var(--red));
+            color: var(--white);
+            padding: 40px 28px;
+            border-radius: 12px;
+            margin-bottom: 24px;
         }
 
-        /* بطاقات الدورات التدريبية */
-        .trainings-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 25px;
+        .hero-box p {
+            max-width: 780px;
+            margin: 10px 0 20px;
+            color: #f2f4f4;
         }
 
-        .training-card {
-            background: var(--white);
-            border-radius: 10px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
-            border-right: 5px solid var(--primary-red);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .training-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-        }
-
-        .training-card.fire { border-right-color: #e67e22; }
-        .training-card.psych { border-right-color: #2980b9; }
-        .training-card.mindset { border-right-color: #f1c40f; }
-
-        .card-badge {
-            display: inline-block;
-            background-color: #fdecea;
-            color: var(--primary-red);
-            font-weight: 800;
-            font-size: 0.85rem;
-            padding: 4px 12px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-            direction: ltr;
-        }
-
-        .training-card.fire .card-badge { background-color: #fef5e7; color: #d35400; }
-        .training-card.psych .card-badge { background-color: #ebf5fb; color: #2980b9; }
-        .training-card.mindset .card-badge { background-color: #fef9e7; color: #b7950b; }
-
-        .training-card h3 {
-            font-size: 1.25rem;
-            color: var(--secondary-blue);
-            margin-bottom: 12px;
-        }
-
-        .training-card ul {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .training-card ul li {
-            position: relative;
-            padding-right: 20px;
-            margin-bottom: 8px;
-            font-size: 0.95rem;
-            color: #444;
-        }
-
-        .training-card ul li::before {
-            content: '✔';
-            position: absolute;
-            right: 0;
-            color: var(--primary-red);
-            font-weight: bold;
-        }
-
-        /* قسم أساسيات الإسعافات الأولية (أكوردين تفاعلي) */
-        .first-aid-guide {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
-        .guide-box {
+        .panel {
             background: var(--white);
-            border: 1px solid #e1e8ed;
-            border-radius: 8px;
-            padding: 20px;
-            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
         }
 
-        .guide-box i {
-            font-size: 2.5rem;
-            color: var(--primary-red);
+        .panel h3 {
+            color: var(--slate);
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #fdedec;
+            color: var(--red);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .auth-card {
+            max-width: 480px;
+            margin: 20px auto;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+        }
+
+        .field {
             margin-bottom: 15px;
         }
 
-        .guide-box h4 {
-            margin-bottom: 10px;
-            color: var(--secondary-blue);
-        }
-
-        /* بوابة الامتحانات */
-        .exams-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 20px;
-        }
-
-        .exam-card {
-            background: var(--white);
-            border: 1px solid #dfe6e9;
-            border-radius: 10px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-            transition: 0.3s;
-        }
-
-        .exam-card.featured-exam {
-            border: 2px solid var(--primary-red);
-            background: linear-gradient(to bottom, #fff, #fff8f7);
-            position: relative;
-        }
-
-        .exam-tag {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-red);
-            color: white;
-            font-size: 0.8rem;
-            padding: 2px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-
-        .exam-card h4 {
-            font-size: 1.2rem;
-            margin-bottom: 10px;
-            color: var(--secondary-blue);
-        }
-
-        .exam-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .btn-exam {
-            display: inline-block;
-            width: 100%;
-            padding: 10px;
-            border-radius: 6px;
-            text-decoration: none;
+        .field label {
+            display: block;
             font-weight: 700;
-            background-color: var(--secondary-blue);
+            margin-bottom: 6px;
+        }
+
+        .field input, .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .primary-btn {
+            width: 100%;
+            background: var(--red);
             color: var(--white);
-            transition: 0.3s;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
         }
 
-        .btn-exam:hover {
-            background-color: var(--primary-red);
+        .primary-btn:hover {
+            background: var(--red-dark);
         }
 
-        .featured-exam .btn-exam {
-            background-color: var(--primary-red);
-        }
-
-        .featured-exam .btn-exam:hover {
-            background-color: var(--dark-red);
-        }
-
-        /* الشراكات والجمعيات */
-        .partners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .partner-item {
+        .portal-header {
             background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
             padding: 20px;
-            border-radius: 8px;
+            margin-bottom: 20px;
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            gap: 15px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            border-bottom: 3px solid var(--secondary-blue);
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .partner-icon {
-            width: 50px;
-            height: 50px;
-            background-color: #fdecea;
-            color: var(--primary-red);
-            border-radius: 50%;
+        .media-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .media-thumb {
+            height: 165px;
+            background: var(--slate);
+            color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            flex-shrink: 0;
-        }
-
-        .partner-info h4 {
-            font-size: 1.05rem;
-            color: var(--secondary-blue);
-        }
-
-        .partner-info span {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        /* الانخراط والتواصل */
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .contact-info-box {
-            background: var(--navy-blue);
-            color: var(--white);
-            padding: 35px;
-            border-radius: 12px;
-        }
-
-        .contact-info-box h3 {
-            color: var(--accent-gold);
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-
-        .phone-list {
-            list-style: none;
-            margin: 25px 0;
-        }
-
-        .phone-list li {
-            margin-bottom: 15px;
-            font-size: 1.15rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: rgba(255,255,255,0.07);
-            padding: 10px 15px;
-            border-radius: 8px;
-        }
-
-        .phone-list li i {
-            color: var(--accent-gold);
-        }
-
-        .phone-list li a {
-            color: var(--white);
-            text-decoration: none;
-            direction: ltr;
             font-weight: 700;
-            letter-spacing: 1px;
+            padding: 12px;
+            text-align: center;
         }
 
-        .phone-list li a:hover {
-            color: var(--accent-gold);
+        .media-body {
+            padding: 16px;
         }
 
-        .join-form {
-            background: var(--white);
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-
-        .form-group {
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-bottom: 18px;
         }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
+        ul.clean-list {
+            list-style: none;
+        }
+
+        ul.clean-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        a.link-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--red);
             font-weight: 700;
-            color: var(--secondary-blue);
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ced6e0;
-            border-radius: 6px;
-            font-family: 'Tajawal', sans-serif;
-            font-size: 1rem;
-        }
-
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-red);
-        }
-
-        /* الفوتر */
-        footer {
-            background-color: var(--navy-blue);
-            color: #dfe6e9;
-            text-align: center;
-            padding: 40px 20px 20px;
-            border-top: 4px solid var(--primary-red);
-        }
-
-        .footer-langs {
-            margin-bottom: 20px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: var(--white);
-        }
-
-        .emergency-numbers {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-
-        .emergency-badge {
-            background: rgba(192, 57, 43, 0.25);
-            border: 1px solid var(--primary-red);
-            padding: 6px 15px;
-            border-radius: 20px;
-            color: #ff7675;
-            font-weight: bold;
-        }
-
-        @media (max-width: 900px) {
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
-            .hero h1 {
-                font-size: 2rem;
-            }
+            text-decoration: none;
         }
     </style>
 </head>
 <body>
-
-    <!-- الشريط العلوي باللغات الثلاث -->
-    <div class="top-bar">
-        <div class="top-bar-container">
-            <div class="trilingual-title">
-                <span>المنظمة المغربية للإغاثة والإنقاد</span>
-                <span class="divider">|</span>
-                <span class="tifinagh">ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ</span>
-                <span class="divider">|</span>
-                <span class="french-title">Organisation Marocaine de Secours & l'aide</span>
-            </div>
+    <div class="topbar">
+        <div class="trilingual">
+            <span>المنظمة المغربية للإغاثة والإنقاد</span>
+            <span>|</span>
+            <span>ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ</span>
+            <span>|</span>
+            <span dir="ltr">Organisation Marocaine de Secours & l'aide</span>
         </div>
+        <div id="session-status">وضع الزائر</div>
     </div>
 
-    <!-- الهيدر وشريط التنقل -->
     <header>
-        <nav class="navbar">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-kit-medical"></i>
-                <div>
-                    <div>المنظمة المغربية للإغاثة والإنقاد</div>
-                    <small style="font-size: 0.8rem; color: var(--secondary-blue); display: block;">المكتب الجهوي: جهة الدار البيضاء - سطات</small>
-                </div>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#about">من نحن</a></li>
-                <li><a href="#trainings">التكوينات والتدريب</a></li>
-                <li><a href="#first-aid">دليل الإسعاف</a></li>
-                <li><a href="#partners">الشراكات</a></li>
-                <li><a href="#exams" class="exam-highlight"><i class="fa-solid fa-file-signature"></i> بوابة الامتحانات</a></li>
-                <li><a href="#join">الانخراط والتواصل</a></li>
-            </ul>
+        <nav class="nav">
+            <div class="brand">
+                المنظمة المغربية للإغاثة والإنقاد
+                <small>جهة الدار البيضاء - سطات | بوابة التسيير والتكوين</small>
+            </div>
+            <div class="nav-actions">
+                <button class="tab-btn active" data-view="public-view">البوابة العامة</button>
+                <button class="tab-btn" data-view="media-view">الأمور المرئية</button>
+                <button class="tab-btn" data-view="portal-view">الملف الخاص والحساب</button>
+                <button class="btn-login" id="open-auth-btn">تسجيل الدخول</button>
+            </div>
         </nav>
     </header>
 
-    <!-- الواجهة الرئيسية -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge"><i class="fa-solid fa-shield-heart"></i> المكتب الجهوي لجهة الدار البيضاء - سطات</div>
-            <h1>المنظمة المغربية للإغاثة والإنقاد</h1>
-            <h2 class="sub-langs">ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ • Organisation Marocaine de Secours & l'aide</h2>
-            <p>نعمل بروح التطوع والمسؤولية الإنسانية لتكوين المسعفين، إنقاذ الأرواح، التدخل في الطوارئ والأزمات، وتعزيز ثقافة السلامة والوقاية بجميع أقاليم وعمالات جهة الدار البيضاء - سطات.</p>
-            <div class="hero-buttons">
-                <a href="#join" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> انخرط كمتطوع الآن</a>
-                <a href="#exams" class="btn btn-outline"><i class="fa-solid fa-graduation-cap"></i> اجتياز الامتحانات</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- من نحن -->
-    <section id="about">
-        <div class="container">
-            <div class="section-header">
-                <h2>من نحن ورسالتنا الإنسانية</h2>
-                <p>هيئة مدنية تطوعية متخصصة في الإسعافات الأولية، الإغاثة، التدخل السريع، والعمل الاجتماعي والتضامني.</p>
-            </div>
-            <div class="first-aid-guide">
-                <div class="guide-box">
-                    <i class="fa-solid fa-truck-medical"></i>
-                    <h4>التدخل والإغاثة</h4>
-                    <p>التعبئة الميدانية السريعة لمساعدة المواطنين والسلطات خلال الكوارث الطبيعية، الفيضانات، الحرائق، والتظاهرات الكبرى.</p>
-                </div>
-                <div class="guide-box">
-                    <i class="fa-solid fa-chalkboard-user"></i>
-                    <h4>التكوين والتأهيل</h4>
-                    <p>تأطير دورات تدريبية معتمدة في مختلف مستويات الإسعافات الأولية، السلامة المهنية، ومكافحة الحرائق.</p>
-                </div>
-                <div class="guide-box">
-                    <i class="fa-solid fa-hand-holding-heart"></i>
-                    <h4>العمل الاجتماعي والشراكة</h4>
-                    <p>مواكبة الفئات الهشة، المسنين، الأطفال في وضعية صعبة، والأشخاص في وضعية إعاقة بشراكة مع النسيج الجمعوي.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم التكوينات وأنواع التدريب -->
-    <section id="trainings" class="bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>برامج التكوين وأنواع التدريب</h2>
-                <p>نقدم مسارات تدريبية متدرجة وشاملة تؤهلك للتدخل الآمن والفعال في مختلف الحالات الطارئة</p>
+    <main class="container">
+        <!-- 1. البوابة العامة -->
+        <section id="public-view" class="view active">
+            <div class="hero-box">
+                <span class="badge" style="background: rgba(255,255,255,0.18); color: #fff;">جهة الدار البيضاء - سطات</span>
+                <h1>تسيير الفرق، المؤطرين، والدورات التكوينية</h1>
+                <p>منصة تجمع بين المعلومات المؤسسية والتوعوية، ومتابعة الحسابات الخاصة بكل مؤطر أو متطوع أو مستخدم، مع مكتبة مرئية للتدريبات والتدخلات.</p>
+                <button class="tab-btn" style="background: var(--gold); color: var(--navy); border: none;" data-view="auth-view">الدخول إلى حسابك الخاص</button>
             </div>
 
-            <div class="trainings-grid">
-                <!-- 1. PSC1 -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">PSC1 - Niveau 1</span>
-                        <h3>1. الوقاية والإسعافات المدنية (PSC1)</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Prévention et Secours Civiques de niveau 1</p>
-                        <ul>
-                            <li>مستوى أساسي يركز على تقنيات الإسعافات الأولية الأساسية والممارسات الوقائية.</li>
-                            <li>مناسب للمبتدئين والمهتمين بتعلم المهارات الأساسية لإنقاذ الحياة.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 2. PSE1 -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">PSE1 - Équipe Niveau 1</span>
-                        <h3>2. الإسعافات الأولية الجماعية (PSE1)</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Premiers Secours en Équipe de niveau 1</p>
-                        <ul>
-                            <li>مستوى أكثر تقدمًا، يستهدف المتطوعين أو المحترفين الذين يعملون في فرق التدخل.</li>
-                            <li>يركز على الإسعافات الأولية الجماعية، بما في ذلك استخدام المعدات مثل الأوكسجين وأجهزة التنفس.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 3. PSE2 -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">PSE2 - Équipe Niveau 2</span>
-                        <h3>3. الإسعافات الجماعية المتقدمة (PSE2)</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Premiers Secours en Équipe de niveau 2</p>
-                        <ul>
-                            <li>يتطلب الحصول على شهادة <strong>PSE1</strong> مسبقًا.</li>
-                            <li>يغطي تقنيات أكثر تخصصًا ومعمقة للإسعاف الجماعي، مثل التعامل مع الحالات الخطيرة والنقل الطبي.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 4. SST -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">SST - Santé & Sécurité</span>
-                        <h3>4. مسعف منقذ في مكان العمل (SST)</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Sauveteur Secouriste du Travail</p>
-                        <ul>
-                            <li>مخصص للعاملين والموظفين في مختلف بيئات العمل والمقاولات.</li>
-                            <li>يركز على الوقاية من الحوادث المهنية والتدخل الفوري للإسعاف في مكان العمل.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 5. CFAPSE -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">CFAPSE - Certificat Pro</span>
-                        <h3>5. شهادة التكوين في أنشطة الإسعاف الجماعي</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Certificat de Formation aux Activités des Premiers Secours en Équipe</p>
-                        <ul>
-                            <li>درجة متقدمة تتيح لحاملها التدخل بشكل احترافي ومنظم.</li>
-                            <li>متطلب أساسي للعديد من المناصب والمهام في خدمات الطوارئ والإنقاذ.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 6. Formateur -->
-                <div class="training-card">
-                    <div>
-                        <span class="card-badge">Formateur en Secourisme</span>
-                        <h3>6. مكون في الإسعافات الأولية</h3>
-                        <p style="font-size: 0.85rem; color: #7f8c8d; margin-bottom: 10px;">Formateur en Secourisme</p>
-                        <ul>
-                            <li>مخصص لأولئك الذين يرغبون في تعليم وتأطير دورات الإسعافات الأولية.</li>
-                            <li>يتطلب مستويات متقدمة وشهادات تدريبية وبيداغوجية إضافية.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 7. FFC -->
-                <div class="training-card fire">
-                    <div>
-                        <span class="card-badge">FFC - Fire Fighting & Control 🔥</span>
-                        <h3>🧯 مكافحة الحرائق والسيطرة عليها</h3>
-                        <ul>
-                            <li>تدريب أساسي على مكافحة الحرائق وطرق السيطرة عليها بأمان.</li>
-                            <li>يشمل التعرف على أنواع الحرائق، استخدام طفايات الحريق، وتقنيات الإخلاء.</li>
-                            <li>موجه للأفراد العاديين، فرق الطوارئ، وعمال السلامة المهنية.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 8. PFA -->
-                <div class="training-card psych">
-                    <div>
-                        <span class="card-badge">PFA - Psychological First Aid 💙</span>
-                        <h3>🧠 الدعم النفسي والإسعاف النفسي الأولي</h3>
-                        <ul>
-                            <li>مستوى أساسي في تقديم الإسعافات الأولية النفسية للمصابين بالأزمات والصدمات.</li>
-                            <li>يركز على الاستماع الفعال، التهدئة، وتوفير بيئة آمنة للدعم النفسي.</li>
-                            <li>مناسب للمسعفين، المتطوعين، والعاملين في الميدان الإنساني.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 9. PDM -->
-                <div class="training-card mindset">
-                    <div>
-                        <span class="card-badge">PDM - Positive Development Mindset ☀️</span>
-                        <h3>💡 التفكير الإيجابي وإدارة الضغوط</h3>
-                        <ul>
-                            <li>تدريب على تطوير التفكير الإيجابي في مواجهة التحديات والأزمات.</li>
-                            <li>يشمل إعادة تأطير الأفكار، التحفيز الذاتي، وإدارة التوتر بفعالية.</li>
-                            <li>موجه للأفراد في بيئات العمل، التعليم، والتطوع.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم معلومات ومبادئ هامة في الإسعافات الأولية -->
-    <section id="first-aid">
-        <div class="container">
-            <div class="section-header">
-                <h2>مبادئ أساسية تهمك في الإسعافات الأولية</h2>
-                <p>القاعدة الذهبية للمسعف: <strong>احمِ - أبلغ - أسعف (Protéger - Alerter - Secourir)</strong></p>
-            </div>
-            <div class="first-aid-guide">
-                <div class="guide-box">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <h4>1. الحماية (Protéger)</h4>
-                    <p>تأمين مكان الحادث لحماية نفسك أولاً، ثم المصاب، ثم المارة من أي خطر إضافي (حركة السير، كهرباء، حريق) قبل الاقتراب.</p>
-                </div>
-                <div class="guide-box">
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <h4>2. الإبلاغ (Alerter)</h4>
-                    <p>الاتصال السريع بالوقاية المدنية (15) أو الشرطة (19) أو الدرك (177) وتحديد: مكان الحادث بدقة، نوع الحادث، وعدد وحالة المصابين.</p>
-                </div>
-                <div class="guide-box">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                    <h4>3. الإسعاف (Secourir)</h4>
-                    <p>فحص وعي وتنفس المصاب، وضعه في وضعية الإفاقة الجانبية (PLS) إذا كان يتنفس، أو البدء بالإنعاش القلبي الرئوي (RCP) عند توقف التنفس.</p>
-                </div>
-                <div class="guide-box">
-                    <i class="fa-solid fa-kit-medical"></i>
-                    <h4>حقيبة الإسعافات الأولية</h4>
-                    <p>احرص دائماً على توفر: قفازات طبية، معقم، ضمادات معقمة، شريط لاصق، مقص طبي، كمامة إنعاش، وبطانية حرارية في منزلك وسيارتك.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم بوابة الامتحانات لكل نوع تدريب -->
-    <section id="exams" class="bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2><i class="fa-solid fa-file-pen" style="color: var(--primary-red);"></i> بوابة الامتحانات والتقييم</h2>
-                <p>اختر التخصص أو الدورة التدريبية لاجتياز الاختبار الإلكتروني الخاص بها</p>
-            </div>
-
-            <div class="exams-grid">
-                <!-- امتحان رعاية المسنين (الرابط المطلوب) -->
-                <div class="exam-card featured-exam">
-                    <span class="exam-tag">متاح الآن</span>
-                    <i class="fa-solid fa-person-cane" style="font-size: 2.5rem; color: var(--primary-red); margin-bottom: 12px;"></i>
-                    <h4>امتحان رعاية المسنين</h4>
-                    <p>الاختبار التقييمي الخاص بتقنيات مواكبة، إسعاف، ورعاية الأشخاص المسنين.</p>
-                    <a href="https://forms.gle/aRJYrRS18nGBLNb9A" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> الدخول إلى الامتحان
-                    </a>
-                </div>
-
-                <!-- امتحان PSC1 -->
-                <div class="exam-card">
-                    <i class="fa-solid fa-bandage" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
-                    <h4>امتحان مستوى PSC1</h4>
-                    <p>اختبار الوقاية والإسعافات الأولية المدنية - المستوى الأول للمبتدئين.</p>
-                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
-                    </a>
-                </div>
-
-                <!-- امتحان PSE1 & PSE2 -->
-                <div class="exam-card">
-                    <i class="fa-solid fa-user-doctor" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
-                    <h4>امتحان PSE1 & PSE2</h4>
-                    <p>الاختبار النظري والتطبيقي لفرق التدخل والإسعافات الجماعية المتقدمة.</p>
-                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
-                    </a>
-                </div>
-
-                <!-- امتحان SST & CFAPSE -->
-                <div class="exam-card">
-                    <i class="fa-solid fa-helmet-safety" style="font-size: 2.2rem; color: var(--secondary-blue); margin-bottom: 12px;"></i>
-                    <h4>امتحان SST & CFAPSE</h4>
-                    <p>اختبار السلامة المهنية في أماكن العمل وشهادة الإسعاف الجماعي الاحترافي.</p>
-                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
-                    </a>
-                </div>
-
-                <!-- امتحان FFC -->
-                <div class="exam-card">
-                    <i class="fa-solid fa-fire-extinguisher" style="font-size: 2.2rem; color: #e67e22; margin-bottom: 12px;"></i>
-                    <h4>امتحان مكافحة الحرائق (FFC)</h4>
-                    <p>اختبار السيطرة على الحرائق، أنواع الطفايات، وتقنيات الإخلاء الآمن.</p>
-                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
-                    </a>
-                </div>
-
-                <!-- امتحان PFA & PDM -->
-                <div class="exam-card">
-                    <i class="fa-solid fa-brain" style="font-size: 2.2rem; color: #2980b9; margin-bottom: 12px;"></i>
-                    <h4>امتحان الدعم النفسي (PFA & PDM)</h4>
-                    <p>اختبار الإسعاف النفسي الأولي والتفكير الإيجابي في إدارة الأزمات.</p>
-                    <a href="https://forms.gle/8E5x4VEWf1qc6x5M7" target="_blank" rel="noopener noreferrer" class="btn-exam">
-                        <i class="fa-solid fa-pen-to-square"></i> اجتياز الامتحان
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم الشراكات والجمعيات -->
-    <section id="partners">
-        <div class="container">
-            <div class="section-header">
-                <h2>شركاؤنا في العمل الإنساني والاجتماعي</h2>
-                <p>نعتز بشراكاتنا الميدانية والتضامنية مع مختلف الجمعيات والمؤسسات الاجتماعية بالجهة</p>
-            </div>
-
-            <div class="partners-grid">
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-handshake-angle"></i></div>
-                    <div class="partner-info">
-                        <h4>جمعية البداية</h4>
-                        <span>شريك في العمل الاجتماعي والتأطير</span>
-                    </div>
-                </div>
-
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-droplet"></i></div>
-                    <div class="partner-info">
-                        <h4>الجمعية المغربية للمصابين بالهيموفيليا</h4>
-                        <span>مواكبة صحية وتوعوية متخصصة</span>
-                    </div>
-                </div>
-
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-wheelchair"></i></div>
-                    <div class="partner-info">
-                        <h4>جمعية الصداقة للمعاقين - فرع مولاي رشيد</h4>
-                        <span>دعم وإدماج الأشخاص في وضعية إعاقة</span>
-                    </div>
-                </div>
-
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-book-open-reader"></i></div>
-                    <div class="partner-info">
-                        <h4>جمعية الناشئة للتربية والثقافة</h4>
-                        <span>تكوين وتأهيل الشباب والناشئة</span>
-                    </div>
-                </div>
-
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-children"></i></div>
-                    <div class="partner-info">
-                        <h4>مؤسسات رعاية الأطفال (قرية الأطفال المسعفين)</h4>
-                        <span>رعاية الطفولة والتربية على السلامة</span>
-                    </div>
-                </div>
-
-                <div class="partner-item">
-                    <div class="partner-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
-                    <div class="partner-info">
-                        <h4>مركز الفرصة الثانية عثمان بن عفان</h4>
-                        <span>للتكفل بالأشخاص بدون مأوى وإعادة الإدماج</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- قسم الانخراط والتواصل -->
-    <section id="join" class="bg-light">
-        <div class="container">
-            <div class="section-header">
-                <h2>الانخراط والتواصل مع المكتب الجهوي</h2>
-                <p>كن جزءاً من فريق المنظمة المغربية للإغاثة والإنقاد بجهة الدار البيضاء - سطات</p>
-            </div>
-
-            <div class="contact-wrapper">
-                <!-- معلومات الاتصال والأرقام -->
-                <div class="contact-info-box">
-                    <h3><i class="fa-solid fa-headset"></i> أرقام التواصل المباشر</h3>
-                    <p>للاستفسار حول مواعيد الدورات التدريبية، طلبات الشراكة، أو الانخراط بالمنظمة، يرجى التواصل معنا عبر الأرقام التالية:</p>
-                    
-                    <ul class="phone-list">
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0609604626">06 09 60 46 26</a></li>
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0617049481">06 17 04 94 81</a></li>
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0600951523">06 00 95 15 23</a></li>
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0705180106">07 05 18 01 06</a></li>
-                        <li><i class="fa-solid fa-phone"></i> <a href="tel:0706117110">07 06 11 71 10</a></li>
+            <div class="grid">
+                <div class="panel">
+                    <span class="badge">التكوينات المعتمدة</span>
+                    <h3>برامج الإسعاف والوقاية</h3>
+                    <ul class="clean-list">
+                        <li>PSC1 - PSE1 - PSE2</li>
+                        <li>SST - CFAPSE - Formateur en Secourisme</li>
+                        <li>FFC (مكافحة الحرائق) - PFA (الدعم النفسي) - PDM (التفكير الإيجابي)</li>
                     </ul>
-
-                    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 15px; font-size: 0.95rem;">
-                        <p><i class="fa-solid fa-location-dot" style="color: var(--accent-gold);"></i> <strong>المقر الجهوي:</strong> جهة الدار البيضاء - سطات، المملكة المغربية.</p>
-                    </div>
                 </div>
 
-                <!-- استمارة طلب الانخراط والتكوين -->
-                <form class="join-form" onsubmit="event.preventDefault(); alert('تم استلام طلب انخراطك بنجاح! سيتواصل معك فريق المكتب الجهوي لجهة الدار البيضاء سطات في أقرب وقت.'); this.reset();">
-                    <h3 style="color: var(--secondary-blue); margin-bottom: 20px;"><i class="fa-solid fa-file-signature" style="color: var(--primary-red);"></i> استمارة الانخراط وطلب التكوين</h3>
-                    
-                    <div class="form-group">
-                        <label>الاسم الكامل *</label>
-                        <input type="text" required placeholder="أدخل اسمك الشخصي والعائلي">
-                    </div>
+                <div class="panel">
+                    <span class="badge">الشراكات والمؤسسات</span>
+                    <h3>شركاء العمل الاجتماعي والميداني</h3>
+                    <ul class="clean-list">
+                        <li>جمعية البداية • الجمعية المغربية للمصابين بالهيموفيليا</li>
+                        <li>جمعية الصداقة للمعاقين فرع مولاي رشيد • جمعية الناشئة للتربية والثقافة</li>
+                        <li>مؤسسات رعاية الأطفال "قرية الأطفال المسعفين" • مركز الفرصة التانية عثمان بن عفان</li>
+                    </ul>
+                </div>
 
-                    <div class="form-group">
-                        <label>رقم الهاتف (واتساب) *</label>
-                        <input type="tel" required placeholder="مثال: 06XXXXXXXX">
-                    </div>
+                <div class="panel">
+                    <span class="badge">الامتحانات والتواصل</span>
+                    <h3>بوابة التقييم والهواتف</h3>
+                    <p>امتحان رعاية المسنين متاح مباشرة، بالإضافة إلى أرقام التواصل الجهوي.</p>
+                    <a class="link-btn" href="https://forms.gle/aRJYrRS18nGBLNb9A" target="_blank" rel="noopener noreferrer">فتح امتحان رعاية المسنين ↗</a>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: var(--muted);" dir="ltr">0609604626 • 0617049481 • 0600951523 • 0705180106 • 0706117110</p>
+                </div>
+            </div>
+        </section>
 
-                    <div class="form-group">
-                        <label>المدينة / الإقليم بجهة الدار البيضاء - سطات *</label>
-                        <select required>
-                            <option value="">-- اختر المدينة أو العمالة --</option>
-                            <option value="casablanca">الدار البيضاء (أنفا، مولاي رشيد، سيدي البرنوصي، عين السبع...)</option>
-                            <option value="mohammedia">المحمدية</option>
-                            <option value="settat">سطات</option>
-                            <option value="eljadida">الجديدة</option>
-                            <option value="berrechid">برشيد</option>
-                            <option value="benslimane">بنسليمان</option>
-                            <option value="nouaceur">النواصر (بوسكورة / دار بوعزة)</option>
-                            <option value="mediouna">مديونة</option>
-                            <option value="sidibennour">سيدي بنور</option>
+        <!-- 2. صفحة تسجيل الدخول -->
+        <section id="auth-view" class="view">
+            <div class="auth-card">
+                <h2 style="margin-bottom: 8px;">تسجيل الدخول إلى المنصة</h2>
+                <p style="color: var(--muted); margin-bottom: 18px; font-size: 0.95rem;">اختر صفة الحساب لعرض لوحة المتابعة الخاصة بالمؤطر أو المستخدم/المتطوع أو الإدارة.</p>
+                <form id="login-form">
+                    <div class="field">
+                        <label>الصفة / الدور</label>
+                        <select id="role-select">
+                            <option value="trainer">مؤطر تكوين (Formateur)</option>
+                            <option value="member">متطوع / مستخدم (Membre / Utilisateur)</option>
+                            <option value="admin">إدارة المكتب الجهوي (Administration)</option>
                         </select>
                     </div>
-
-                    <div class="form-group">
-                        <label>نوع الطلب / التكوين المطلوب *</label>
-                        <select required>
-                            <option value="">-- اختر نوع الانخراط أو الدورة --</option>
-                            <option value="volunteer">طلب انخراط كمتطوع في المنظمة</option>
-                            <option value="psc1">تكوين PSC1 - الإسعافات الأولية الأساسية</option>
-                            <option value="pse1">تكوين PSE1 - الإسعافات الجماعية مستوى 1</option>
-                            <option value="pse2">تكوين PSE2 - الإسعافات الجماعية مستوى 2</option>
-                            <option value="sst">تكوين SST - مسعف منقذ في مكان العمل</option>
-                            <option value="cfapse">تكوين CFAPSE - شهادة الإسعاف الجماعي</option>
-                            <option value="formateur">تكوين Formateur en Secourisme</option>
-                            <option value="ffc">تكوين FFC - مكافحة الحرائق</option>
-                            <option value="pfa">تكوين PFA - الدعم النفسي الأولي</option>
-                            <option value="pdm">تكوين PDM - التفكير الإيجابي</option>
-                            <option value="elderly">تكوين رعاية المسنين</option>
-                            <option value="partnership">طلب شراكة (جمعية / مؤسسة)</option>
-                        </select>
+                    <div class="field">
+                        <label>الاسم الكامل أو المعرف</label>
+                        <input type="text" id="user-name-input" placeholder="مثال: مؤطر الإسعافات - الدار البيضاء" required>
                     </div>
-
-                    <div class="form-group">
-                        <label>ملاحظات إضافية (اختياري)</label>
-                        <textarea rows="3" placeholder="اكتب أي تفاصيل إضافية أو استفسار..."></textarea>
+                    <div class="field">
+                        <label>كلمة المرور</label>
+                        <input type="password" placeholder="••••••••" required>
                     </div>
-
-                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.1rem;">
-                        <i class="fa-solid fa-paper-plane"></i> إرسال الطلب الآن
-                    </button>
+                    <button type="submit" class="primary-btn">دخول إلى الحساب الخاص</button>
                 </form>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- الفوتر -->
-    <footer>
-        <div class="container">
-            <div class="footer-langs">
-                المنظمة المغربية للإغاثة والإنقاد | ⵜⴰⵏⵎⴰⵍⴰⵢⵜ ⵜⴰⵎⵖⵔⵉⴱⵉⵢⵜ ⵏ ⵓⵖⴰⵡⵍ ⴷ ⵓⵙⵙⵏⵊⵎ | Organisation Marocaine de Secours & l'aide
-            </div>
-            
-            <div class="emergency-numbers">
-                <span class="emergency-badge"><i class="fa-solid fa-truck-medical"></i> الوقاية المدنية: 15</span>
-                <span class="emergency-badge"><i class="fa-solid fa-shield"></i> الشرطة: 19</span>
-                <span class="emergency-badge"><i class="fa-solid fa-star"></i> الدرك الملكي: 177</span>
+        <!-- 3. المساحة الخاصة بالمستخدم / المؤطر / الإدارة -->
+        <section id="portal-view" class="view">
+            <div class="portal-header">
+                <div>
+                    <span class="badge" id="portal-role-badge">حساب مستخدم</span>
+                    <h2 id="portal-user-title">مرحباً بك في مساحتك الخاصة</h2>
+                </div>
+                <button class="tab-btn" id="switch-account-btn">تبديل الحساب / تسجيل الدخول</button>
             </div>
 
-            <p style="font-size: 0.9rem; color: #b2bec3;">
-                جميع الحقوق محفوظة &copy; 2026 - المكتب الجهوي لجهة الدار البيضاء سطات - المنظمة المغربية للإغاثة والإنقاد
-            </p>
-        </div>
-    </footer>
+            <div class="grid" id="portal-cards"></div>
+        </section>
 
+        <!-- 4. الأمور المرئية -->
+        <section id="media-view" class="view">
+            <div class="panel" style="margin-bottom: 20px;">
+                <h2>الأمور المرئية والتوثيق الميداني</h2>
+                <p style="color: var(--muted); margin-top: 6px;">استعراض المواد المرئية الخاصة بالدورات التدريبية، التغطيات الميدانية، والشراكات الاجتماعية.</p>
+                <div class="filter-bar" style="margin-top: 14px;">
+                    <button class="tab-btn active media-filter" data-cat="all">الكل</button>
+                    <button class="tab-btn media-filter" data-cat="training">تدريبات الإسعاف</button>
+                    <button class="tab-btn media-filter" data-cat="field">تغطيات وتدخلات</button>
+                    <button class="tab-btn media-filter" data-cat="partners">شراكات ومؤسسات</button>
+                </div>
+            </div>
+
+            <div class="grid" id="media-grid">
+                <article class="media-card" data-cat="training">
+                    <div class="media-thumb">فيديو تدريبي • PSC1 & PSE1</div>
+                    <div class="media-body">
+                        <span class="badge">تدريبات الإسعاف</span>
+                        <h4>تطبيقات الإسعافات الأولية والإنعاش</h4>
+                        <p style="font-size: 0.92rem; color: var(--muted);">مقاطع تطبيقية للخطوات الأساسية والعمل ضمن فريق التدخل.</p>
+                    </div>
+                </article>
+
+                <article class="media-card" data-cat="field">
+                    <div class="media-thumb">معرض صور • جهة الدار البيضاء سطات</div>
+                    <div class="media-body">
+                        <span class="badge">تغطيات وتدخلات</span>
+                        <h4>التدخل الميداني والسلامة (FFC & PFA)</h4>
+                        <p style="font-size: 0.92rem; color: var(--muted);">توثيق مرئي لورشات مكافحة الحرائق والدعم النفسي في الميدان.</p>
+                    </div>
+                </article>
+
+                <article class="media-card" data-cat="partners">
+                    <div class="media-thumb">أرشيف مرئي • الشراكات والمؤسسات</div>
+                    <div class="media-body">
+                        <span class="badge">شراكات ومؤسسات</span>
+                        <h4>أنشطة مع الجمعيات ومؤسسات الرعاية</h4>
+                        <p style="font-size: 0.92rem; color: var(--muted);">توثيق الأنشطة المشتركة مع الجمعيات وقرية الأطفال المسعفين ومركز الفرصة التانية عثمان بن عفان.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const views = document.querySelectorAll('.view');
+        const tabButtons = document.querySelectorAll('[data-view]');
+        const sessionStatus = document.getElementById('session-status');
+
+        const roleData = {
+            trainer: {
+                label: 'حساب مؤطر (Formateur)',
+                cards: [
+                    { title: 'الأفواج والدورات المسندة', desc: 'متابعة حصص PSC1، PSE1، SST، وورشات FFC وPFA للمتدربين.' },
+                    { title: 'سجل الحضور والتقييم', desc: 'مراجعة حضور المشاركين ونتائج الاختبارات بما فيها امتحان رعاية المسنين.' },
+                    { title: 'الحقائب والوسائط المرئية', desc: 'الوصول السريع إلى العروض والنماذج المرئية المخصصة للتأطير.' }
+                ]
+            },
+            member: {
+                label: 'حساب مستخدم / متطوع',
+                cards: [
+                    { title: 'مساري التكويني وشهاداتي', desc: 'عرض الدورات المسجل فيها وحالة إتمام المراحل التدريبية.' },
+                    { title: 'الامتحانات المقررة', desc: 'الوصول إلى نماذج التقييم والامتحانات المرتبطة بتخصصك.' },
+                    { title: 'الإشعارات والأنشطة', desc: 'متابعة مواعيد الحصص والتغطيات الميدانية بجهة الدار البيضاء سطات.' }
+                ]
+            },
+            admin: {
+                label: 'حساب إدارة المكتب الجهوي',
+                cards: [
+                    { title: 'إدارة المؤطرين والمتطوعين', desc: 'تنظيم الملفات، توزيع المهام، ومتابعة النشاط الجهوي.' },
+                    { title: 'الشراكات والمؤسسات', desc: 'متابعة التنسيق مع جمعية البداية والجمعيات والمراكز الشريكة.' },
+                    { title: 'التقارير والأرشيف المرئي', desc: 'مراجعة تقارير التدخلات والملفات المصورة والمصورة بالفيديو.' }
+                ]
+            }
+        };
+
+        function showView(viewId) {
+            views.forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-actions .tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.view === viewId);
+            });
+        }
+
+        tabButtons.forEach(btn => {
+            btn.addEventListener('click', () => showView(btn.dataset.view));
+        });
+
+        document.getElementById('open-auth-btn').addEventListener('click', () => showView('auth-view'));
+        document.getElementById('switch-account-btn').addEventListener('click', () => showView('auth-view'));
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const role = document.getElementById('role-select').value;
+            const name = document.getElementById('user-name-input').value.trim() || 'مستخدم المنصة';
+            const data = roleData[role];
+
+            document.getElementById('portal-role-badge').textContent = data.label;
+            document.getElementById('portal-user-title').textContent = `مرحباً ${name}`;
+            sessionStatus.textContent = `متصل: ${name} (${data.label})`;
+
+            const container = document.getElementById('portal-cards');
+            container.innerHTML = data.cards.map(item => `
+                <div class="panel">
+                    <h3>${item.title}</h3>
+                    <p style="color: var(--muted); margin-top: 8px;">${item.desc}</p>
+                </div>
+            `).join('');
+
+            showView('portal-view');
+        });
+
+        document.querySelectorAll('.media-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.media-filter').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.dataset.cat;
+                document.querySelectorAll('#media-grid .media-card').forEach(card => {
+                    card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
 </body>
 </html>
